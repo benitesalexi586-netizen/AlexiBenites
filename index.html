@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sistema Web de Formularios</title>
+
+<style>
+body {
+    font-family: Arial;
+    background-color: #f0f0f0;
+    margin: 20px;
+}
+
+.contenedor {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+}
+
+button {
+    padding: 10px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+/* GRID PARA FORMULARIOS */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.grupo {
+    display: flex;
+    flex-direction: column;
+}
+
+.seccion {
+    display: none;
+}
+
+input, select {
+    padding: 6px;
+    margin-top: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table, th, td {
+    border: 1px solid black;
+}
+
+th, td {
+    padding: 10px;
+}
+</style>
+
+<script>
+function mostrar(id) {
+    document.getElementById("principal").style.display = "none";
+    document.getElementById("login").style.display = "none";
+    document.getElementById("registro").style.display = "none";
+
+    document.getElementById(id).style.display = "block";
+}
+
+function volver() {
+    mostrar("principal");
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<!-- PRINCIPAL -->
+<div id="principal">
+<h1>Sistema Web de Formularios</h1>
+
+<p>
+Este sistema web demuestra el uso de múltiples tipos de inputs en HTML, 
+permitiendo registrar e iniciar sesión como en una aplicación real.
+</p>
+
+<p>
+Incluye formularios dinámicos y diferentes métodos de entrada de datos, 
+mejorando la experiencia del usuario mediante una interfaz organizada.
+</p>
+
+<button onclick="mostrar('login')">Iniciar Sesión</button>
+<button onclick="mostrar('registro')">Registrarse</button>
+
+<h2>Tabla de Tipos de Input</h2>
+<table>
+<tr><th>Tipo</th><th>Descripción</th></tr>
+<tr><td>text</td><td>Texto</td></tr>
+<tr><td>password</td><td>Contraseña</td></tr>
+<tr><td>email</td><td>Correo</td></tr>
+<tr><td>number</td><td>Números</td></tr>
+<tr><td>date</td><td>Fecha</td></tr>
+<tr><td>select</td><td>Lista desplegable</td></tr>
+<tr><td>checkbox</td><td>Selección múltiple</td></tr>
+<tr><td>radio</td><td>Selección única</td></tr>
+</table>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="seccion">
+<h1>Iniciar Sesión</h1>
+
+<form class="form-grid">
+
+<div class="grupo">
+<label>Usuario:</label>
+<input type="text">
+<p>Ingrese su usuario.</p>
+</div>
+
+<div class="grupo">
+<label>Contraseña:</label>
+<input type="password">
+<p>Campo seguro.</p>
+</div>
+
+<div>
+<input type="submit" value="Ingresar">
+<button type="button" onclick="volver()">Volver</button>
+</div>
+
+</form>
+</div>
+
+<!-- REGISTRO -->
+<div id="registro" class="seccion">
+<h1>Registro de Usuario</h1>
+
+<form class="form-grid">
+
+<div class="grupo">
+<label>Nombre:</label>
+<input type="text">
+<p>Texto simple.</p>
+</div>
+
+<div class="grupo">
+<label>Email:</label>
+<input type="email">
+<p>Correo válido.</p>
+</div>
+
+<div class="grupo">
+<label>Edad:</label>
+<input type="number">
+<p>Solo números.</p>
+</div>
+
+<div class="grupo">
+<label>Fecha de nacimiento:</label>
+<input type="date">
+<p>Seleccionar fecha.</p>
+</div>
+
+<div class="grupo">
+<label>País:</label>
+<select>
+<option>Ecuador</option>
+<option>Colombia</option>
+<option>Perú</option>
+<option>Chile</option>
+</select>
+<p>Lista desplegable.</p>
+</div>
+
+<div class="grupo">
+<label>Carrera:</label>
+<select>
+<option>Ingeniería</option>
+<option>Medicina</option>
+<option>Derecho</option>
+</select>
+<p>Selección de opción.</p>
+</div>
+
+<div class="grupo">
+<label>Idiomas:</label>
+<select multiple>
+<option>Español</option>
+<option>Inglés</option>
+<option>Francés</option>
+</select>
+<p>Selección múltiple.</p>
+</div>
+
+<div class="grupo">
+<label>Género:</label>
+<input type="radio" name="gen"> Masculino
+<input type="radio" name="gen"> Femenino
+<p>Selección única.</p>
+</div>
+
+<div class="grupo">
+<label>Intereses:</label>
+<input type="checkbox"> Música
+<input type="checkbox"> Deportes
+<input type="checkbox"> Tecnología
+<p>Múltiples opciones.</p>
+</div>
+
+<div class="grupo">
+<label>Color favorito:</label>
+<input type="color">
+<p>Selector de color.</p>
+</div>
+
+<div class="grupo">
+<label>Subir archivo:</label>
+<input type="file">
+<p>Adjuntar archivo.</p>
+</div>
+
+<div>
+<br>
+<input type="submit" value="Registrarse">
+<input type="reset" value="Limpiar">
+<button type="button" onclick="volver()">Volver</button>
+</div>
+
+</form>
+</div>
+
+</div>
+
+</body>
+</html>
